@@ -10,20 +10,116 @@ body {
     background: #080d12;
     color: #ffffff;
     font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 30px 20px;
+}
+
+.studio {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
     text-align: center;
+    margin-bottom: 55px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #39ff88;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #718096;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.upload-section {
+    background: #101a22;
+    border: 1px solid #233b35;
+    border-radius: 18px;
+    padding: 55px 20px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(57, 255, 136, 0.05);
+}
+
+.upload-icon {
+    font-size: 45px;
+    color: #39ff88;
+    margin-bottom: 20px;
 }
 
 h1 {
-    font-size: 48px;
-    color: #39ff88;
+    font-size: 38px;
     margin-bottom: 15px;
-    letter-spacing: 2px;
 }
 
-p {
+.upload-section p {
     color: #aab5c0;
-    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: #39ff88;
+    color: #07120c;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background: #20d96d;
+}
+
+#videoUpload {
+    display: none;
+}
+
+.upload-section .file-info {
+    font-size: 12px;
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.preview-section {
+    margin-top: 40px;
+}
+
+.preview-section h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.preview-box {
+    min-height: 280px;
+    background: #05090d;
+    border: 1px dashed #345348;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #718096;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #52616d;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .upload-section {
+        padding: 40px 15px;
+    }
 }

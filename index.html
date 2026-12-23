@@ -1,57 +1,103 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaPixel Studio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaPixel Studio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <main class="studio">
+  <main class="studio">
+    <header class="topbar">
+      <div class="logo">☕ JavaPixel Studio</div>
+      <span class="status">● LOCAL PROCESSING</span>
+    </header>
 
-        <header>
-            <div class="logo">☕ JavaPixel Studio</div>
-            <p>VIDEO TO CODE ART CONVERTER</p>
-        </header>
+    <section class="hero">
+      <span class="eyebrow">VIDEO TO CODE ART CONVERTER</span>
+      <h1>Turn Videos Into <span>Java Art.</span></h1>
+      <p>Transform ordinary videos into animated programming-language pixel art.</p>
+    </section>
 
-        <section class="upload-section">
+    <section class="upload-section">
+      <label class="upload-box" for="videoUpload">
+        <div class="upload-icon">⬆</div>
+        <h2>Drop your video here</h2>
+        <p>or click to browse files</p>
+        <span class="upload-btn">Choose Video</span>
+        <small>MP4, WebM and browser-supported video formats</small>
+      </label>
+      <input type="file" id="videoUpload" accept="video/*">
+      <p id="fileName">No video selected</p>
+    </section>
 
-            <div class="upload-icon">▣</div>
+    <section class="workspace">
+      <div class="section-heading">
+        <h2>Preview Studio</h2>
+        <span id="renderStatus">Waiting for video...</span>
+      </div>
 
-            <h1>Turn Videos Into Code</h1>
+      <div class="preview-box">
+        <canvas id="pixelCanvas" width="640" height="360"></canvas>
+        <div class="empty-message" id="emptyMessage">
+          <span>▦</span>
+          <p>Your Java pixel art will appear here</p>
+        </div>
+      </div>
 
-            <p>
-                Transform your videos into animated Java programming art.
-            </p>
+      <div class="controls">
+        <button id="playBtn" disabled>▶ Play</button>
+        <button id="pauseBtn" disabled>Ⅱ Pause</button>
+        <button id="restartBtn" disabled>↺ Restart</button>
+        <button id="fullscreenBtn" disabled>⛶ Fullscreen</button>
+      </div>
 
-            <label for="videoUpload" class="upload-btn">
-                Upload Your Video
-            </label>
+      <div class="settings">
+        <h2>Rendering Settings</h2>
 
-            <input type="file" id="videoUpload" accept="video/mp4,video/webm">
+        <label>
+          Character Density
+          <input type="range" id="density" min="4" max="18" value="9">
+          <span id="densityValue">9</span>
+        </label>
 
-            <p class="file-info">Supported formats: MP4, WebM</p>
+        <label>
+          Brightness
+          <input type="range" id="brightness" min="50" max="200" value="110">
+          <span id="brightnessValue">110%</span>
+        </label>
 
-        </section>
+        <label>
+          Color Theme
+          <select id="theme">
+            <option value="matrix">Matrix Green</option>
+            <option value="terminal">Terminal White</option>
+            <option value="amber">Amber</option>
+            <option value="original">Original Colors</option>
+          </select>
+        </label>
 
-        <section class="preview-section">
+        <label>
+          Code Style
+          <select id="codeStyle">
+            <option value="java">Java</option>
+            <option value="random">Mixed Java Syntax</option>
+          </select>
+        </label>
+      </div>
 
-            <h2>Preview Studio</h2>
+      <button id="exportBtn" class="export-btn" disabled>
+        ⬇ Export Pixel Art Video
+      </button>
+      <p class="note">Your video is processed locally in your browser. It is not uploaded to a server.</p>
+    </section>
 
-            <div class="preview-box">
-                <canvas id="pixelCanvas"></canvas>
-            </div>
+    <video id="sourceVideo" playsinline muted loop></video>
 
-        </section>
+    <footer>JavaPixel Studio · Built with HTML, CSS & JavaScript</footer>
+  </main>
 
-        <footer>
-            Built with HTML, CSS & JavaScript
-        </footer>
-
-    </main>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
